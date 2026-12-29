@@ -8,6 +8,14 @@ include "common_inputs" {
 
 dependency "auth0_client" {
   config_path = "../auth0_client"
+
+  # auth0_client is applied in the same run, so its outputs don't exist during
+  # the first plan. Mock them so plan succeeds; apply uses the real values.
+  mock_outputs = {
+    auth0_domain = "yashrajdighe077.us.auth0.com"
+    client_id    = "mock-client-id"
+  }
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
 }
 
 inputs = {
