@@ -23,21 +23,14 @@ inputs = {
   name        = "DenyAllOutsideSelectedRegions"
   description = "Deny creating resources outside selected regions (Bedrock model invocations are allowed in all regions)"
   policy_content = {
-    effect    = "Deny"
-    actions   = ["*"]
-    resources = ["*"]
+    effect      = "Deny"
+    not_actions = ["bedrock:*"]
+    resources   = ["*"]
     conditions = [
       {
         test     = "StringNotEquals"
         variable = "aws:RequestedRegion"
         values   = ["us-east-1", "ap-south-1"]
-      },
-      {
-        test     = "StringNotEquals"
-        variable = "aws:PrincipalServiceName"
-        values = [
-          "bedrock.amazonaws.com",
-        ]
       },
     ]
   }
