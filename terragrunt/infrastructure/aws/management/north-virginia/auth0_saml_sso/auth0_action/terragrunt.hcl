@@ -11,9 +11,8 @@ dependency "auth0_client" {
 
   # auth0_client is applied in the same run, so its outputs don't exist during
   # the first plan. Mock them so plan succeeds; apply uses the real values.
-  # The mock client_id is the real one from the job env (AUTH0_CLIENT_ID).
   mock_outputs = {
-    client_id = get_env("AUTH0_CLIENT_ID", "mock-client-id")
+    client_id = "mock-client-id"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
 }

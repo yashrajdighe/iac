@@ -1,10 +1,10 @@
 variable "auth0_domain" {
-  description = "Auth0 tenant domain (e.g. \"my-tenant.us.auth0.com\"). Used to build the client's SAML metadata URL."
+  description = "Auth0 tenant domain (e.g. \"my-tenant.us.auth0.com\"). Used to fetch the tenant signing certificate (/pem) and to build the IdP entity ID / SSO endpoints."
   type        = string
 }
 
 variable "auth0_client_id" {
-  description = "Client ID of the Auth0 application used for AWS SAML SSO (output of the auth0_aws_saml_client module)."
+  description = "Client ID of the Auth0 application used for AWS SAML SSO (output of the auth0_aws_saml_client module). Only used to build the SingleSignOnService/SingleLogoutService URLs in the metadata; the signing certificate is tenant-wide, so a mock value is safe at plan time."
   type        = string
 }
 
