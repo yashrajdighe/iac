@@ -34,5 +34,10 @@ inputs = {
   saml_provider_arn = dependency.aws_iam_saml.outputs.aws_iam_saml_provider_arn
 
   # Emails allowed to log in to the AWS console via Auth0 SAML SSO.
-  allowed_emails = ["yashraj.dighe077@gmail.com"]
+  # Exact-match against Auth0's user.email, so plus-addressed Gmail aliases
+  # (e.g. +main) must be listed separately even though they share an inbox.
+  allowed_emails = [
+    "yashraj.dighe077@gmail.com",
+    "yashraj.dighe077+main@gmail.com",
+  ]
 }
