@@ -10,13 +10,14 @@ variable "description" {
 }
 
 variable "policy_content" {
-  description = "Policy statement block for the SCP. Should be a map with keys: effect, actions, resources, principal (optional), conditions (optional)."
+  description = "Policy statement block for the SCP. Should be a map with keys: effect, actions, not_actions (optional), resources, principal (optional), conditions (optional)."
   type = object({
-    effect     = string
-    actions    = list(string)
-    resources  = list(string)
-    principal  = optional(any)
-    conditions = optional(any)
+    effect      = string
+    actions     = optional(list(string))
+    not_actions = optional(list(string))
+    resources   = list(string)
+    principal   = optional(any)
+    conditions  = optional(any)
   })
 }
 
